@@ -18,18 +18,17 @@ import static org.springframework.web.reactive.function.server.RequestPredicates
 
 @EnableDiscoveryClient
 @SpringBootApplication
-@Configuration
-@EnableFeignClients
+//@EnableFeignClients
 public class ApiApplication {
 
-  public static void main(String[] args) {
-    SpringApplication.run(ApiApplication.class, args);
-  }
+    public static void main(String[] args) {
+        SpringApplication.run(ApiApplication.class, args);
+    }
 
-  @Bean
-  RouterFunction<ServerResponse> routes(ApiHandler apiHandler) {
-    return RouterFunctions.route(
-            GET("/handler1").and(accept(MediaType.APPLICATION_JSON)), apiHandler::handler1)
-        .andRoute(GET("/handler2").and(accept(MediaType.APPLICATION_JSON)), apiHandler::handler2);
-  }
+    @Bean
+    RouterFunction<ServerResponse> routes(ApiHandler apiHandler) {
+        return RouterFunctions.route(
+                        GET("/handler1").and(accept(MediaType.APPLICATION_JSON)), apiHandler::handler1)
+                .andRoute(GET("/handler2").and(accept(MediaType.APPLICATION_JSON)), apiHandler::handler2);
+    }
 }
