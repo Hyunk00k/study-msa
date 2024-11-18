@@ -1,21 +1,32 @@
-buildscript {
-    ext {
-        springBootVersion = '2.3.2.RELEASE'
-        dependencyManagementVersion = '1.0.9.RELEASE';
-        springCloudVersion = 'Hoxton.SR6';
-    }
-    repositories {
-        gradlePluginPortal()
-    }
-    dependencies {
-        classpath("org.springframework.boot:spring-boot-gradle-plugin:${springBootVersion}")
-        classpath "io.spring.gradle:dependency-management-plugin:${dependencyManagementVersion}"
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.3.5'
+    id 'io.spring.dependency-management' version '1.1.6'
+    id 'org.asciidoctor.jvm.convert' version '3.3.2'
+}
+
+group = 'com.gosh'
+version = '0.0.1-SNAPSHOT'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
     }
 }
 
-allprojects {
-    group = 'com.example.dev'
-    version = '0.0.1-SNAPSHOT'
+configurations {
+    compileOnly {
+        extendsFrom annotationProcessor
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+ext {
+    set('snippetsDir', file("build/generated-snippets"))
+    set('springCloudVersion', "2023.0.3")
 }
 
 subprojects {
@@ -25,7 +36,7 @@ subprojects {
     apply plugin: 'idea'
     apply plugin: 'eclipse'
 
-    sourceCompatibility = 11
+    sourceCompatibility = 21
 
     configurations {
         compileOnly {
@@ -40,15 +51,14 @@ subprojects {
     dependencies {
         implementation 'org.springframework.boot:spring-boot-starter-actuator'
         implementation 'org.springframework.boot:spring-boot-starter-webflux'
-        implementation 'org.springframework.cloud:spring-cloud-starter-config'
-        implementation 'org.springframework.cloud:spring-cloud-starter-sleuth'
-        implementation 'org.springframework.cloud:spring-cloud-starter-zipkin'
         compileOnly 'org.projectlombok:lombok'
         annotationProcessor 'org.projectlombok:lombok'
-        testImplementation('org.springframework.boot:spring-boot-starter-test') {
-            exclude group: 'org.junit.vintage', module: 'junit-vintage-engine'
-        }
+        testImplementation 'org.springframework.boot:spring-boot-starter-test'
+        testImplementation 'org.springframework.boot:spring-boot-testcontainers'
         testImplementation 'io.projectreactor:reactor-test'
+        testImplementation 'org.springframework.restdocs:spring-restdocs-webtestclient'
+        testImplementation 'org.testcontainers:junit-jupiter'
+        testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
     }
 
     dependencyManagement {
@@ -59,6 +69,6 @@ subprojects {
 
 }
 
-configure([project(':api'), project(':api-DB'), project(':consumer'), project(':eureka'), project(':monitor'), project(':config'), project(':gateway')]) {
+configure([project(':config')]) {
     jar.enabled = false
 }

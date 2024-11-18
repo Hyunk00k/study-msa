@@ -1,4 +1,4 @@
-package com.example.dev.monitor;
+package com.gosh.dev.monitor;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

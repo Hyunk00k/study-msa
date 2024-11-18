@@ -1,2 +1,3 @@
 rootProject.name = 'study-msa'
-include 'api', 'api-DB', 'consumer', 'eureka', 'monitor', 'config', 'gateway'
+//include 'api', 'api-DB', 'consumer', 'eureka', 'monitor', 'config', 'gateway'
+include 'config', 'eureka', 'api'

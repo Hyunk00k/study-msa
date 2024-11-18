@@ -1,4 +1,4 @@
-package com.example.dev.gateway;
+package com.gosh.dev.gateway;
 
 import lombok.extern.log4j.Log4j2;
 import org.springframework.http.MediaType;

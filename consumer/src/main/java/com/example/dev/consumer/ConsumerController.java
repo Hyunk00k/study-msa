@@ -1,4 +1,4 @@
-package com.example.dev.consumer;
+package com.gosh.dev.consumer;
 
 import com.netflix.hystrix.contrib.javanica.annotation.HystrixCommand;
 import lombok.extern.log4j.Log4j2;

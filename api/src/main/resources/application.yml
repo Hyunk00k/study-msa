@@ -1,0 +1,54 @@
+spring:
+  profiles:
+    active: local
+  config:
+    import: configserver:http://127.0.0.1:9001
+  server:
+    enable-self-preservation: false # 테스트 용도로 비활성화 가능
+
+---
+#app-1
+spring:
+  application:
+    name: api-A
+  config:
+    activate:
+      on-profile: api-1
+
+server:
+  port: 10001
+---
+#app-2
+spring:
+  application:
+    name: api-A
+  config:
+    activate:
+      on-profile: api-2
+
+server:
+  port: 10002
+---
+#app-3
+spring:
+  application:
+    name: api-B
+  config:
+    activate:
+      on-profile: api-3
+
+server:
+  port: 10003
+
+---
+#app-4
+spring:
+  application:
+    name: api-B
+  config:
+    activate:
+      on-profile: api-4
+
+server:
+  port: 10004
+

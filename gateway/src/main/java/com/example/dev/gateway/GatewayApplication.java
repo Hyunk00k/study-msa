@@ -1,4 +1,4 @@
-package com.example.dev.gateway;
+package com.gosh.dev.gateway;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

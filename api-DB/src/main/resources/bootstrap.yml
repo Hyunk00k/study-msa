@@ -5,5 +5,4 @@ spring:
     active: local
   cloud:
     config:
-      uri: http://127.0.0.1:9011, http://127.0.0.1:9012
-
+      uri: http://127.0.0.1:9001

@@ -1,4 +1,4 @@
-package com.example.dev.consumer;
+package com.gosh.dev.consumer;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
