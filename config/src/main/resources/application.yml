@@ -14,11 +14,10 @@ management:
         include: '*'
 
 spring:
+  profiles:
+    active: native # Use 'native' instead of 'git'
   cloud:
     config:
       server:
-        git:
-          uri: https://github.com/Hyunk00k/study-msa-config
-          basedir: target/config
-          default-label: main
-          clone-on-start: true
+        native:
+          search-locations: classpath:/config/
