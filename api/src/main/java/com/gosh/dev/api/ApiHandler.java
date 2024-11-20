@@ -43,8 +43,8 @@ public class ApiHandler {
         responseMqp.put("serverPort", serverPort);
         responseMqp.put("serviceName", serviceName);
         ExecutorService executorService = new ThreadPoolExecutor(
-                2, // core pool size
-                2, // maximum pool size
+                10, // core pool size
+                10, // maximum pool size
                 0L, // keep-alive time
                 TimeUnit.MILLISECONDS, // keep-alive time unit
                 new LinkedBlockingQueue<>() // work queue

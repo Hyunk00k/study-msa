@@ -1,0 +1,46 @@
+services:
+  # MongoDB
+  mongodb:
+    image: mongo:8.0
+    container_name: mongodb
+    environment:
+      MONGO_INITDB_DATABASE: zipkin # 초기 데이터베이스 이름 설정
+    ports:
+      - "27017:27017"
+    volumes:
+      - ./docker/data/mongodb:/data/db
+      - ./docker/init-mongo.js:/docker-entrypoint-initdb.d/init-mongo.js
+
+  # Zipkin
+  zipkin:
+    image: openzipkin/zipkin
+    container_name: zipkin
+    environment:
+      - STORAGE_TYPE=mem
+    ports:
+      - "9411:9411"
+
+  # Prometheus
+  prometheus:
+    image: prom/prometheus:v3.0.0
+    container_name: prometheus
+    restart: always
+    volumes:
+      - ./docker/prometheus.yml:/etc/prometheus/prometheus.yml
+      - ./docker/data/prometheus:/prometheus
+    ports:
+      - "9090:9090"
+
+  # Grafana
+  grafana:
+    image: grafana/grafana:11.2.4
+    container_name: grafana
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    volumes:
+      - ./docker/data/grafana:/var/lib/grafana
+    depends_on:
+      - prometheus
